@@ -1,0 +1,28 @@
+{
+  "name": "mediahub-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "dev:live": "node scripts/dev.js --live",
+    "emulators": "node scripts/emulators.js",
+    "test": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.test.js",
+    "test:ui": "node --test tests/browser.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.5.0",
+    "nodemailer": "^8.0.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "esbuild": "^0.27.0",
+    "firebase": "^12.0.0",
+    "firebase-tools": "^15.0.0",
+    "playwright-core": "^1.55.0"
+  }
+}

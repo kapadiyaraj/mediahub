@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaHub — Your Video Library</title>
+
+<link rel="stylesheet" href="/assets/icons/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- AUTH PAGE -->
+
+<div id="authPage" class="auth-page">
+
+  <aside class="auth-art">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-play"></i>
+      </div>
+      MediaHub
+    </div>
+
+    <div>
+      <h1>Save what<br>you <span>love.</span></h1>
+
+      <p>
+        All your favourite videos and unforgettable
+        moments, together in one private library.
+      </p>
+
+      <div class="art-cards">
+        <div class="art-card">
+          <i class="fa-brands fa-instagram" style="color:white"></i>
+        </div>
+
+        <div class="art-card">
+          <i class="fa-brands fa-youtube" style="color:white"></i>
+        </div>
+
+        <div class="art-card">
+          <i class="fa-brands fa-tiktok" style="color:white"></i>
+        </div>
+      </div>
+    </div>
+
+    <small>Your personal cloud-synced video library.</small>
+
+  </aside>
+
+  <main class="auth-main">
+
+    <div class="auth-card">
+
+      <div class="brand-icon">
+        <i class="fa-solid fa-play"></i>
+      </div>
+
+      <h2>Welcome to MediaHub</h2>
+      <p>Sign in to access your personal video library.</p>
+
+      <div class="auth-tabs">
+        <button id="loginTab" class="auth-tab active" type="button">
+          Sign In
+        </button>
+        <button id="signupTab" class="auth-tab" type="button">
+          Sign Up
+        </button>
+      </div>
+
+      <div id="authError" class="error" role="alert" hidden></div>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email"
+            placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password"
+            placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">
+          Sign In
+        </button>
+
+      </form>
+
+      <form id="signupForm" hidden>
+
+        <div class="field">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email"
+            placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="signupPass">Password</label>
+          <input id="signupPass" type="password"
+            placeholder="Minimum 6 characters"
+            autocomplete="new-password" minlength="6" required>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">
+          Create Account
+        </button>
+
+      </form>
+
+      <div class="divider">OR CONTINUE WITH</div>
+
+      <button class="google-btn" id="googleLoginBtn" type="button">
+        <i class="fa-brands fa-google"></i>
+        Continue with Google
+      </button>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- APPLICATION -->
+
+<div id="appPage" hidden>
+
+  <header class="header">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-play"></i>
+      </div>
+      MediaHub
+    </div>
+
+    <nav class="top-nav">
+      <button class="active" data-nav="library" type="button">
+        Library
+      </button>
+      <button data-nav="categories" type="button">
+        Collections
+      </button>
+    </nav>
+
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="searchInput" type="search"
+        placeholder="Search your videos..."
+        aria-label="Search videos">
+    </div>
+
+    <div class="header-actions">
+
+      <button class="primary-btn" id="addBtn" type="button">
+        <i class="fa-solid fa-plus"></i> <span class="add-label">Add Video</span>
+      </button>
+
+      <div class="avatar" id="userAvatar">U</div>
+
+      <button class="icon-btn" id="logoutBtn" title="Sign out" aria-label="Sign out" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="side-title">Workspace</div>
+
+      <button class="side-link active" data-platform="all" type="button">
+        <i class="fa-solid fa-table-cells-large"></i>
+        <span>All Videos</span>
+      </button>
+
+      <div class="side-title">Platforms</div>
+
+      <button class="side-link" data-platform="instagram" type="button">
+        <i class="fa-brands fa-instagram"></i>
+        <span>Instagram Reels</span>
+      </button>
+
+      <button class="side-link" data-platform="shorts" type="button">
+        <i class="fa-brands fa-youtube"></i>
+        <span>YouTube Shorts</span>
+      </button>
+
+      <button class="side-link" data-platform="youtube" type="button">
+        <i class="fa-brands fa-youtube"></i>
+        <span>YouTube Videos</span>
+      </button>
+
+      <button class="side-link" data-platform="tiktok" type="button">
+        <i class="fa-brands fa-tiktok"></i>
+        <span>TikTok Videos</span>
+      </button>
+
+      <div class="side-title">Your Collections</div>
+
+      <div id="sideCategories" class="side-categories"></div>
+
+      <div class="side-title">Privacy &amp; Security</div>
+
+      <button class="side-link" id="vaultNavBtn" data-dialog="vaultModal" type="button">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Private Vault</span>
+        <i class="fa-solid fa-lock lock-icon"></i>
+      </button>
+
+      <button class="side-link" data-dialog="collectionsModal" type="button">
+        <i class="fa-solid fa-folder-closed"></i>
+        <span>Manage Collections</span>
+      </button>
+
+      <div class="cloud-card">
+        <strong>
+          <i class="fa-solid fa-cloud"></i>
+          Cloud Library
+        </strong>
+
+        <p>
+          Your saved videos are available
+          across all your devices.
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="workspace">
+
+      <section class="hero">
+
+        <h1 id="heroTitle">Your Video <span>Library</span></h1>
+
+        <p id="heroDesc">Save, organize and enjoy your favourite content.</p>
+
+        <button class="text-btn" id="leaveVault" type="button" hidden>
+          <i class="fa-solid fa-lock"></i> Lock vault and return to library
+        </button>
+
+        <div class="stats">
+          <div>
+            <strong id="totalCount">0</strong> <span id="videoCountLabel">saved videos</span>
+          </div>
+          <div>
+            <strong id="categoryCount">0</strong> <span id="categoryCountLabel">collections</span>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="library-layout">
+
+        <section class="library">
+
+          <div class="platform-tabs" id="platformTabs"></div>
+
+          <div class="toolbar">
+
+            <div class="filters" id="categoryFilters"></div>
+
+            <div class="view-switch">
+
+              <button id="gridView" class="active" title="Grid view" aria-label="Grid view" type="button">
+                <i class="fa-solid fa-table-cells-large"></i>
+              </button>
+
+              <button id="listView" title="List view" aria-label="List view" type="button">
+                <i class="fa-solid fa-list"></i>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="section-meta">
+            <span id="showingCount">0 videos</span>
+            <span id="platformSummary">All Videos</span>
+            <button class="text-btn" data-dialog="collectionsModal" type="button">Manage collections</button>
+          </div>
+
+          <div class="video-grid" id="videoGrid"></div>
+
+        </section>
+
+        <!-- PREVIEW PANEL -->
+
+        <div class="preview-backdrop" id="previewBackdrop"></div>
+
+        <aside id="previewPanel" class="preview">
+
+          <div class="preview-header">
+            <strong>Now watching</strong>
+            <small>VIDEO PREVIEW</small>
+
+            <button id="closePreview"
+              class="icon-btn close-preview" title="Close preview" aria-label="Close preview" type="button">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+
+            <div class="preview-empty">
+              <i class="fa-regular fa-circle-play"></i>
+              <strong>Choose a video</strong>
+              Select a video to preview it here.
+            </div>
+
+          </div>
+
+          <div id="previewInfo" class="preview-info" hidden>
+
+            <h3 id="previewTitle"></h3>
+            <p id="previewMeta"></p>
+
+            <div class="preview-actions">
+
+              <a class="open-link" id="previewLink"
+                target="_blank" rel="noopener noreferrer">
+                Open Video
+              </a>
+
+              <button class="icon-btn" id="copyLink" title="Copy link" aria-label="Copy link" type="button">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+
+            </div>
+
+            <div class="preview-note">
+              If embedded playback is unavailable,
+              open the original video.
+            </div>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+      <footer>
+        © 2026 MediaHub · Personal Video Library · Powered by Firebase
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION -->
+
+  <nav class="mobile-nav">
+
+    <button data-nav="library" type="button">
+      <i class="fa-solid fa-house"></i>
+      Library
+    </button>
+
+    <button data-nav="search" type="button">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search
+    </button>
+
+    <button class="mobile-add" data-nav="add" type="button">
+      <i class="fa-solid fa-plus"></i>
+      Add Video
+    </button>
+
+    <button data-dialog="vaultModal" type="button">
+      <i class="fa-solid fa-lock"></i>
+      Vault
+    </button>
+
+    <button data-nav="categories" type="button">
+      <i class="fa-regular fa-folder"></i>
+      Collections
+    </button>
+
+    <button data-nav="logout" type="button">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
+
+  </nav>
+
+</div>
+
+<!-- ADD / EDIT VIDEO MODAL -->
+
+<div class="modal" id="videoModal" role="dialog"
+  aria-modal="true" aria-labelledby="modalTitle">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Video</h2>
+
+      <button class="icon-btn" data-close="videoModal"
+        aria-label="Close dialog" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="videoForm">
+
+      <input type="hidden" id="editId">
+
+      <div class="field">
+        <label for="videoPlatform">Video Platform</label>
+
+        <select id="videoPlatform">
+          <option value="auto">Auto-detect platform</option>
+          <option value="instagram">Instagram Reels</option>
+          <option value="shorts">YouTube Shorts</option>
+          <option value="youtube">YouTube Long Videos</option>
+          <option value="tiktok">TikTok Videos</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="videoTitle">Video Title</label>
+
+        <input type="text" id="videoTitle"
+          maxlength="150"
+          placeholder="Enter video title" required>
+      </div>
+
+      <div class="field">
+        <label for="videoUrl">Video URL</label>
+
+        <input type="url" id="videoUrl"
+          placeholder="Paste video link here" required>
+
+        <small id="platformHint" class="hint">
+          Instagram, YouTube and TikTok links are supported.
+        </small>
+      </div>
+
+      <div class="field">
+
+        <label for="videoCategory">Category</label>
+        <select id="videoCategory" required></select>
+
+      </div>
+
+      <div id="newCategoryWrap" class="field" hidden>
+
+        <label for="newCategory">New Category</label>
+
+        <input id="newCategory" type="text"
+          maxlength="50" placeholder="e.g. Gaming">
+
+      </div>
+
+      <div class="field">
+
+        <label for="thumbnailUrl">Thumbnail URL (Optional)</label>
+
+        <input type="url" id="thumbnailUrl"
+          placeholder="https://example.com/image.jpg">
+
+        <small class="hint">
+          YouTube thumbnails are automatic.
+          For Instagram and TikTok, you can provide
+          an HTTPS image URL.
+        </small>
+
+      </div>
+
+      <div id="videoFormError" class="error" hidden></div>
+
+      <button class="primary-btn full-btn" id="saveBtn" type="submit">
+        <i class="fa-regular fa-bookmark"></i> Save Video
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+
+<div class="modal" id="deleteModal" role="dialog"
+  aria-modal="true" aria-labelledby="deleteTitle">
+
+  <div class="modal-box" style="max-width:380px">
+
+    <div class="modal-header">
+
+      <h2 id="deleteTitle">Delete Video?</h2>
+
+      <button class="icon-btn" data-close="deleteModal"
+        aria-label="Close dialog" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+    <p style="color:var(--muted);line-height:1.7">
+      This saved video link will be permanently removed
+      from your personal library.
+    </p>
+
+    <div class="modal-actions">
+
+      <button class="secondary-btn" data-close="deleteModal" type="button">
+        Cancel
+      </button>
+
+      <button class="primary-btn" id="confirmDelete" type="button">
+        Delete Video
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- MANAGE COLLECTIONS MODAL -->
+
+<div class="modal" id="collectionsModal" role="dialog"
+  aria-modal="true" aria-labelledby="collectionsTitle">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h2 id="collectionsTitle">Manage Collections</h2>
+
+      <button class="icon-btn" data-close="collectionsModal"
+        aria-label="Close dialog" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="categoryForm">
+
+      <div class="field">
+        <label for="categoryName">Create New Category</label>
+        <div class="inline-form">
+          <input id="categoryName" type="text" maxlength="50"
+            placeholder="e.g. Travel" required>
+          <button class="primary-btn" id="createCategoryBtn" type="submit">
+            Create
+          </button>
+        </div>
+      </div>
+
+      <label class="privacy-box">
+        <i class="fa-solid fa-lock"></i>
+        <div>
+          <strong>Private Category</strong>
+          <small id="categoryPrivacyHint">Hide this category and all its videos inside Private Vault.</small>
+        </div>
+        <input type="checkbox" id="newCategoryPrivate">
+      </label>
+
+    </form>
+
+    <div id="collectionsError" class="error" hidden></div>
+
+    <div id="collectionList" class="collection-list"></div>
+
+    <small class="hint" id="collectionsScopeHint">
+      Converting a public category to private moves all its existing and future videos to Private Vault.
+    </small>
+
+  </div>
+</div>
+
+<!-- PRIVATE VAULT MODAL -->
+
+<div class="modal" id="vaultModal" role="dialog"
+  aria-modal="true" aria-labelledby="vaultTitle">
+
+  <div class="modal-box" style="max-width:420px">
+
+    <div class="modal-header">
+      <strong>MediaHub Security</strong>
+
+      <button class="icon-btn" data-close="vaultModal"
+        aria-label="Close dialog" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="vault-icon">
+      <i class="fa-solid fa-lock"></i>
+    </div>
+
+    <div class="vault-heading">
+      <h2 id="vaultTitle">Unlock Private Vault</h2>
+      <p id="vaultSubtitle">
+        Enter your account password to view your private categories.
+      </p>
+    </div>
+
+    <div id="vaultError" class="error" role="alert" hidden></div>
+
+    <form id="vaultForm">
+
+      <div class="field">
+        <label for="vaultPassword">Account Password</label>
+        <input id="vaultPassword" type="password"
+          placeholder="Enter your login password"
+          autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="primary-btn full-btn" id="vaultSubmitBtn">
+        <i class="fa-solid fa-lock"></i>
+        Unlock Private Vault
+      </button>
+
+    </form>
+
+    <small class="hint" style="text-align:center;margin-top:15px">
+      Automatically locks after 5 minutes of inactivity or on page refresh.
+    </small>
+
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

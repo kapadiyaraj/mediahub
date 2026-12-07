@@ -1,0 +1,10 @@
+node_modules/
+public/assets/
+.env
+.env.*
+!.env.example
+.netlify/
+.firebase/
+.local/
+*-debug.log*
+*.service-account.json
